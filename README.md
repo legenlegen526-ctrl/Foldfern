@@ -1,27 +1,49 @@
 # KemptLeaf
 
-A tiny photo and scan helper that runs entirely on your own computer. It does two jobs:
+A tiny photo and scan helper that runs entirely on your own computer or phone. It does two jobs:
 
 1. **Ready to Upload:** converts and shrinks photos, and removes hidden details such as GPS location and camera info, in one click.
 2. **Scan to Clean PDF:** turns shadowy phone photos of worksheets, notes or forms into crisp, printable PDFs.
 
 ## Privacy promise
 
-- **Offline:** KemptLeaf makes no internet connections once it's installed.
-- **Local only:** it listens on `127.0.0.1`, so other devices can't reach it.
+- **Offline:** KemptLeaf works without internet once it's installed. The phone version only checks its own web address for app updates.
+- **Local only:** on a computer, it listens on `127.0.0.1`, so other devices can't reach it.
 - **Nothing kept:** photos are processed in memory and never saved to disk by the app.
 - **Originals untouched:** every result is a new download, such as `photo_ready.jpg` or `notes_clean_scan.pdf`.
 - **No accounts, ads, analytics or telemetry.**
 
-## Set it up (once)
+## Start it on a computer
 
-You need [Python](https://www.python.org/downloads/) 3.11 or newer. On this GitHub page, choose **Code > Download ZIP** and unzip it (or clone it with Git). Then open a terminal in that folder.
+1. Install [Python](https://www.python.org/downloads/) 3.11 or newer, if you don't have it.
+2. On this GitHub page, choose **Code > Download ZIP**, then unzip it. On Windows, right-click the file and choose **Extract All**.
+3. Open the unzipped folder and double-click:
+   - **Windows:** `Start KemptLeaf.bat`
+   - **macOS:** `Start KemptLeaf.command`
+
+Your browser opens with KemptLeaf ready to use. The first start needs the internet and takes a little longer, because it downloads what it needs. After that it works offline. Keep the small text window open while you use KemptLeaf, and close it to stop.
+
+Your computer may warn you about a file from the internet. On Windows, choose **More info** or **Run** if you trust it. On macOS, right-click the file and choose **Open**, or allow it under **System Settings > Privacy & Security**.
+
+## Use it on a phone
+
+The phone version does the same two jobs inside your phone's browser. It lives in the [docs](docs) folder, ready for GitHub Pages. Open its web address on your phone, then add it to your home screen:
+
+- **iPhone:** in Safari, tap **Share**, then **Add to Home Screen**.
+- **Android:** in Chrome, tap the menu, then **Add to Home screen** or **Install app**.
+
+It then works without internet. Your photos are never uploaded: the page is blocked from sending data anywhere.
+
+It differs from the computer version in a few ways: hidden metadata is always removed, photos above 16 megapixels are reduced to that size, and which formats work depends on the phone's browser. Safari opens HEIC photos but can't save WebP, for example.
+
+## Start it with commands instead
 
 **Windows (PowerShell)**
 
 ```powershell
 python -m venv .venv
 .venv\Scripts\python -m pip install -r requirements.txt
+.venv\Scripts\python run.py
 ```
 
 **macOS (Terminal)**
@@ -29,11 +51,14 @@ python -m venv .venv
 ```bash
 python3 -m venv .venv
 .venv/bin/python -m pip install -r requirements.txt
+.venv/bin/python run.py
 ```
+
+KemptLeaf opens at <http://127.0.0.1:5127>. If that port is busy, it uses the next free one and prints the address. Press `Ctrl+C` to stop it.
 
 ### iPhone HEIC photos (optional)
 
-To open `.heic` files, also install the add-on.
+To open `.heic` files on a computer, start KemptLeaf once, close it, then install the add-on from a terminal in its folder. Use the first command on Windows and the second on macOS.
 
 ```powershell
 .venv\Scripts\python -m pip install -r requirements-heic.txt
@@ -42,22 +67,6 @@ To open `.heic` files, also install the add-on.
 ```bash
 .venv/bin/python -m pip install -r requirements-heic.txt
 ```
-
-## Start it
-
-**Windows**
-
-```powershell
-.venv\Scripts\python run.py
-```
-
-**macOS**
-
-```bash
-.venv/bin/python run.py
-```
-
-Your browser opens at <http://127.0.0.1:5127>. If that port is busy, KemptLeaf uses the next free one and prints the address. Press `Ctrl+C` in the terminal to stop it.
 
 ## Good to know
 
@@ -98,3 +107,9 @@ It does two things and aims to do them well, so it is unlikely to grow into a ge
 ```
 
 On macOS, use `.venv/bin/python` instead. The test images are generated in memory. HEIC tests are skipped if the add-on isn't installed.
+
+The phone version has its own tests, which need [Node.js](https://nodejs.org/):
+
+```powershell
+node --test tests/phone/phone.test.mjs
+```

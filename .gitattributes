@@ -1,0 +1,3 @@
+# Each starter needs the line endings of its own system.
+*.bat text eol=crlf
+*.command text eol=lf

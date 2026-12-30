@@ -1,0 +1,150 @@
+/* KemptLeaf uses fonts already on your computer, so nothing is downloaded. */
+
+:root {
+  color-scheme: light;
+  --desk: #dfeae2;
+  --sheet: #fbfefc;
+  --ink: #18342a;
+  --muted: #4b6659;
+  --line: #a9c2b2;
+  --leaf: #1b7046;
+  --on-leaf: #ffffff;
+  --tint: #e8f3eb;
+  --marker: #ffe66b;
+  --on-marker: #18342a;
+  --problem: #a3302a;
+  --badge: #14502f;
+  --on-badge: #ffffff;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --desk: #12241d;
+  --sheet: #1c342a;
+  --ink: #e6f2ea;
+  --muted: #a9c3b4;
+  --line: #47685a;
+  --leaf: #86d6a5;
+  --on-leaf: #10271c;
+  --tint: #264537;
+  --problem: #ffaaa1;
+  --badge: #ffe66b;
+  --on-badge: #10271c;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+body {
+  margin: 0 auto;
+  max-width: 640px;
+  padding: max(1rem, env(safe-area-inset-top)) max(.9rem, env(safe-area-inset-right)) max(3rem, env(safe-area-inset-bottom)) max(.9rem, env(safe-area-inset-left));
+  background: var(--desk);
+  color: var(--ink);
+  font: 1rem/1.5 Seravek, "Gill Sans Nova", Ubuntu, Calibri, "DejaVu Sans", sans-serif;
+}
+
+h1, h2, p, figure { margin: 0; }
+h2, legend { font-size: 1.15rem; font-weight: 700; }
+
+:focus-visible { outline: 3px solid var(--leaf); outline-offset: 2px; }
+
+/* Header */
+.top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .4rem .75rem; margin-bottom: 1.25rem; }
+.top h1 { display: flex; align-items: center; gap: .5rem; font-size: 1.7rem; line-height: 1.1; letter-spacing: -.02em; }
+.privacy { flex-basis: 100%; padding: .3rem .75rem; background: var(--badge); color: var(--on-badge); font-weight: 700; }
+
+/* Buttons and fields: at least 44px tall for thumbs, 16px text so iPhones don't zoom in */
+button, select, input[type="number"] {
+  min-height: 44px;
+  font: inherit;
+  color: inherit;
+  padding: .5rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--sheet);
+  touch-action: manipulation;
+}
+button { cursor: pointer; }
+button:disabled { opacity: .5; cursor: default; }
+.primary { width: 100%; min-height: 52px; background: var(--leaf); border-color: var(--leaf); color: var(--on-leaf); font-size: 1.1rem; font-weight: 700; }
+.quiet { background: none; border-color: transparent; text-decoration: underline; text-underline-offset: 3px; }
+input { accent-color: var(--leaf); }
+input[type="range"] { display: block; width: 100%; height: 44px; margin: 0; }
+input[type="number"] { display: block; width: 100%; }
+
+/* Tabs sit on the sheet like folder dividers */
+.tabs { display: flex; gap: .25rem; }
+.tabs button { flex: 1; border: 0; border-radius: 10px 10px 0 0; padding: .65rem .4rem; background: transparent; }
+.tabs [aria-selected="true"] { background: var(--sheet); font-weight: 700; }
+.panel { background: var(--sheet); border-radius: 0 0 10px 10px; padding: 1rem; }
+
+/* Photo picker: a sheet of paper with a folded corner */
+.dropzone {
+  --fold: 34px;
+  position: relative;
+  display: grid;
+  gap: .25rem;
+  padding: 2rem 1.25rem;
+  background: var(--tint);
+  clip-path: polygon(0 0, calc(100% - var(--fold)) 0, 100% var(--fold), 100% 100%, 0 100%);
+  cursor: pointer;
+}
+.dropzone::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto auto;
+  width: var(--fold);
+  height: var(--fold);
+  background: var(--leaf);
+  clip-path: polygon(0 0, 100% 100%, 0 100%);
+}
+.dropzone:active { --fold: 52px; }
+.dropzone strong { font-size: 1.4rem; line-height: 1.25; padding-right: 2rem; }
+.dropzone span, .note { color: var(--muted); }
+.dropzone input { position: absolute; opacity: 0; pointer-events: none; }
+.dropzone:focus-within { box-shadow: inset 0 0 0 3px var(--leaf); }
+.dropzone:has(:disabled) { opacity: .5; }
+
+/* Options */
+.controls { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; margin: 1.25rem 0; }
+.goals { min-width: 0; border: 0; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: .5rem; }
+.goals legend { padding: 0; margin-bottom: .5rem; }
+.goals label { display: flex; gap: .7rem; align-items: center; padding: .6rem .8rem; border: 1px solid var(--line); border-radius: 6px; cursor: pointer; }
+.goals label:has(:checked) { border-color: var(--leaf); background: var(--tint); box-shadow: inset 0 0 0 1px var(--leaf); }
+.goals input { flex: none; width: 1.2rem; height: 1.2rem; margin: 0; }
+.goals span { min-width: 0; color: var(--muted); }
+.goals b { display: block; color: var(--ink); }
+.custom { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; }
+.custom > :first-child { grid-column: 1 / -1; }
+.row { display: flex; flex-wrap: wrap; gap: .5rem; }
+.row:not(:has(> :not([hidden]))) { display: none; }
+.inline { display: flex; align-items: center; gap: .6rem; }
+output { font-weight: 700; }
+.status { margin: 1rem 0; }
+.status:empty { display: none; }
+
+/* Results */
+.results, .pages { list-style: none; margin: 0; padding: 0; }
+.card { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1rem; padding: 1rem 0; border-top: 1px solid var(--line); }
+.card img { width: 76px; height: 76px; object-fit: contain; background: var(--tint); }
+.card button { flex: 1 0 100%; }
+.card-text { flex: 1 1 160px; min-width: 0; display: grid; justify-items: start; color: var(--muted); }
+.name { color: var(--ink); overflow-wrap: anywhere; }
+.sizes { color: var(--ink); font-size: 1.25rem; }
+.badge { margin-top: .3rem; padding: .05rem .5rem; background: var(--leaf); color: var(--on-leaf); border-radius: 4px; }
+.failed span { color: var(--problem); }
+
+/* Scan */
+.preview { margin-top: 1rem; padding: .75rem; background: var(--desk); text-align: center; }
+.preview canvas { max-width: 100%; max-height: 55vh; }
+.preview figcaption { color: var(--muted); }
+.pages { margin: .5rem 0 1rem; }
+.page { border: 1px solid var(--line); border-radius: 6px; margin-bottom: .5rem; padding: .25rem; }
+.page.selected { background: var(--tint); border-color: var(--leaf); }
+.pick { width: 100%; border: 0; background: none; text-align: left; overflow-wrap: anywhere; }
+#scan-result { margin-top: 1rem; }
+
+.install { margin-top: 1.25rem; padding: 0 1rem; }
+.install summary { min-height: 44px; padding: .6rem 0; font-weight: 700; cursor: pointer; }
+.install p { margin-bottom: .6rem; }

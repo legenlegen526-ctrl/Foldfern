@@ -1,6 +1,6 @@
 # Security
 
-KemptLeaf is a personal tool that runs on one computer, for the person sitting at it.
+KemptLeaf is a personal tool. The sections below describe the computer version, which runs on one computer for the person sitting at it. The phone version has its own section.
 
 ## What it protects against
 
@@ -17,7 +17,11 @@ KemptLeaf is a personal tool that runs on one computer, for the person sitting a
 - Anything visible in the picture, such as faces, addresses or signs.
 - Copies outside KemptLeaf: your originals, your downloads folder, cloud backups, or memory the operating system writes to disk.
 
-## Don't expose it to the internet
+## The phone version
+
+The phone version is a web page that does all its work inside the browser. Its security policy blocks the page from sending data anywhere, and only the app's own files are saved for offline use. You are trusting whoever hosts the page you open, so use the official address or host your own copy.
+
+## Don't expose the computer version to the internet
 
 Don't change the address to `0.0.0.0`, forward its port, or put it behind a public proxy or tunnel. It has no user accounts and wasn't designed for that.
 

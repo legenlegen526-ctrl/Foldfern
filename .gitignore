@@ -34,3 +34,6 @@ samples/
 *.avif
 *.pdf
 *.zip
+
+# The app icons are the one exception.
+!docs/icons/*.png

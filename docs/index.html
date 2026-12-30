@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <!-- connect-src 'none' stops this page from sending anything anywhere. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob:; manifest-src 'self'; worker-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="Shrink photos, remove hidden location data and make clean PDFs, all on your phone.">
+  <meta name="theme-color" content="#12241d">
+  <title>KemptLeaf</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/leaf.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/icon-180.png">
+  <link rel="stylesheet" href="style.css">
+  <script src="js/theme.js"></script>
+  <script src="js/app.js" type="module"></script>
+</head>
+<body>
+  <header class="top">
+    <h1><img src="icons/leaf.svg" alt="" width="42" height="42">KemptLeaf</h1>
+    <button type="button" class="quiet" id="theme-toggle">Dark mode</button>
+    <p class="privacy">100% Local — Your files never leave this device.</p>
+  </header>
+
+  <main>
+    <div class="tabs" role="tablist" aria-label="Tools">
+      <button type="button" role="tab" id="tab-prep" aria-controls="panel-prep" aria-selected="true">Ready to Upload</button>
+      <button type="button" role="tab" id="tab-scan" aria-controls="panel-scan" aria-selected="false" tabindex="-1">Scan to Clean PDF</button>
+    </div>
+
+    <section class="panel" role="tabpanel" id="panel-prep" aria-labelledby="tab-prep">
+      <label class="dropzone">
+        <input type="file" id="prep-input" accept="image/*,.heic,.heif" multiple>
+        <strong>Choose photos</strong>
+        <span>Your originals stay untouched.</span>
+      </label>
+
+      <form id="prep-form" class="controls">
+        <fieldset class="goals">
+          <legend>Where is it going?</legend>
+          <label><input type="radio" name="goal" value="email" checked><span><b>Email / Chat Ready</b>Under 20 MB per photo</span></label>
+          <label><input type="radio" name="goal" value="portal"><span><b>Strict Form / Portal</b>Under 2 MB per photo</span></label>
+          <label><input type="radio" name="goal" value="web"><span><b>Small Web Copy</b>Up to 1280 px, under 300 KB</span></label>
+          <label><input type="radio" name="goal" value="custom"><span><b>Custom</b>Choose quality and size</span></label>
+        </fieldset>
+
+        <div id="custom-options" class="custom" hidden>
+          <label id="quality-field">Quality <output>80</output><input type="range" name="quality" min="10" max="95" value="80"></label>
+          <label>Max width (px)<input type="number" name="maxWidth" inputmode="numeric" min="1" max="16000" placeholder="No limit"></label>
+          <label>Max height (px)<input type="number" name="maxHeight" inputmode="numeric" min="1" max="16000" placeholder="No limit"></label>
+        </div>
+
+        <label class="inline">Save as
+          <select name="format">
+            <option value="jpg">JPG</option>
+            <option value="png">PNG</option>
+            <option value="webp" id="webp-option">WebP</option>
+          </select>
+        </label>
+        <p class="note">Location, camera info and other hidden metadata are always removed.</p>
+
+        <button type="submit" class="primary" id="prep-go" disabled>Clean up photos</button>
+        <div class="row">
+          <button type="button" id="prep-all" hidden>Save all</button>
+          <button type="button" class="quiet" id="prep-clear" hidden>Clear list</button>
+        </div>
+      </form>
+
+      <p class="status" id="prep-status" role="status"></p>
+      <ul class="results" id="prep-results"></ul>
+    </section>
+
+    <section class="panel" role="tabpanel" id="panel-scan" aria-labelledby="tab-scan" hidden>
+      <label class="dropzone">
+        <input type="file" id="scan-input" accept="image/*,.heic,.heif" multiple>
+        <strong>Add photos of your pages</strong>
+        <span>Take new ones or choose from your photos. Each becomes one page.</span>
+      </label>
+      <p class="status" id="scan-status" role="status"></p>
+
+      <div id="scan-work" hidden>
+        <figure class="preview">
+          <canvas id="scan-preview" role="img" aria-label="Preview of the selected page"></canvas>
+          <figcaption id="scan-caption"></figcaption>
+        </figure>
+
+        <form id="scan-form" class="controls">
+          <fieldset class="goals">
+            <legend>Cleanup for this page</legend>
+            <label><input type="radio" name="mode" value="original"><span><b>Original (cleaned &amp; rotated)</b>Keeps the colors</span></label>
+            <label><input type="radio" name="mode" value="gray" checked><span><b>Crisp Grayscale</b>Lifts shadows, sharpens contrast</span></label>
+            <label><input type="radio" name="mode" value="bw"><span><b>Ink-Saving Black &amp; White</b>Best for printing</span></label>
+          </fieldset>
+          <label>Brightness <output>0</output><input type="range" name="brightness" min="-100" max="100" value="0"></label>
+          <label>Contrast <output>0</output><input type="range" name="contrast" min="-100" max="100" value="0"></label>
+          <label id="threshold-field" hidden>Ink darkness <output>0</output><input type="range" name="threshold" min="-100" max="100" value="0"></label>
+          <div class="row">
+            <button type="button" id="scan-reset">Reset sliders</button>
+            <button type="button" id="scan-all">Use on all pages</button>
+          </div>
+        </form>
+
+        <h2>Pages</h2>
+        <ol class="pages" id="scan-pages"></ol>
+        <button type="button" class="primary" id="scan-make">Make PDF</button>
+        <div class="card done" id="scan-result" hidden>
+          <div class="card-text"><b class="name" id="scan-name"></b><span id="scan-size"></span></div>
+          <button type="button" id="scan-save">Save or share</button>
+        </div>
+      </div>
+    </section>
+
+    <details class="install" id="install">
+      <summary>Put KemptLeaf on your home screen</summary>
+      <p><b>iPhone:</b> open this page in Safari, tap the Share button, then “Add to Home Screen”.</p>
+      <p><b>Android:</b> open this page in Chrome, tap the menu (three dots), then “Add to Home screen” or “Install app”.</p>
+      <p>After that it opens like an app and works without internet.</p>
+    </details>
+  </main>
+  <noscript>KemptLeaf needs JavaScript turned on in your browser.</noscript>
+</body>
+</html>
