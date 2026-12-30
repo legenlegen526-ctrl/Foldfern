@@ -142,6 +142,6 @@ test("the page can't contact anything and works offline", () => {
 });
 
 test("artwork matches the computer version", () => {
-  assert.equal(read("docs/icons/leaf.svg"), read("kemptleaf/static/leaf.svg"));
-  assert.equal(read("docs/js/theme.js"), read("kemptleaf/static/theme.js"));
+  assert.equal(read("docs/icons/leaf.svg"), read("foldfern/static/leaf.svg"));
+  assert.equal(read("docs/js/theme.js"), read("foldfern/static/theme.js"));
 });

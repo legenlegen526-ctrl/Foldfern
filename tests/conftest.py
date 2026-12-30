@@ -10,7 +10,7 @@ from PIL import Image, ImageDraw
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from kemptleaf import create_app  # noqa: E402
+from foldfern import create_app  # noqa: E402
 
 
 def encode(image, fmt="JPEG", **options):
@@ -56,7 +56,7 @@ def shadowy_page():
 
 
 class PageClient(FlaskClient):
-    """A browser with KemptLeaf's own page open."""
+    """A browser with Foldfern's own page open."""
 
     def open(self, *args, **kwargs):
         kwargs.setdefault("base_url", "http://127.0.0.1:5127")
@@ -68,5 +68,5 @@ def client():
     app = create_app(port=5127)
     app.test_client_class = PageClient
     client = app.test_client()
-    client.environ_base["HTTP_X_KEMPTLEAF_TOKEN"] = app.config["TOKEN"]
+    client.environ_base["HTTP_X_FOLDFERN_TOKEN"] = app.config["TOKEN"]
     return client

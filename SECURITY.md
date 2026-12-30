@@ -1,21 +1,21 @@
 # Security
 
-KemptLeaf is a personal tool. The sections below describe the computer version, which runs on one computer for the person sitting at it. The phone version has its own section.
+Foldfern is a personal tool. The sections below describe the computer version, which runs on one computer for the person sitting at it. The phone version has its own section.
 
 ## What it protects against
 
 - **Other devices:** the server listens only on `127.0.0.1`, so nothing else on your network can connect.
-- **Websites you visit:** requests must be addressed to KemptLeaf's exact address, come from its own page, and carry a secret that changes every time it starts.
+- **Websites you visit:** requests must be addressed to Foldfern's exact address, come from its own page, and carry a secret that changes every time it starts.
 - **Harmful files:** files are checked by decoding them, not by their name. File size, image dimensions and the number of files are limited.
-- **Leftover copies:** photos are handled in memory. KemptLeaf doesn't save or log them, and tells the browser not to cache them.
+- **Leftover copies:** photos are handled in memory. Foldfern doesn't save or log them, and tells the browser not to cache them.
 - **Hidden photo data:** location, camera details, embedded previews, comments and similar data are left out of results, unless you turn that option off.
 
 ## What it doesn't protect against
 
-- Malware, or other people using your computer or account. Programs on the same computer can reach KemptLeaf too.
+- Malware, or other people using your computer or account. Programs on the same computer can reach Foldfern too.
 - Unknown flaws in the image libraries it uses. Keep them up to date.
 - Anything visible in the picture, such as faces, addresses or signs.
-- Copies outside KemptLeaf: your originals, your downloads folder, cloud backups, or memory the operating system writes to disk.
+- Copies outside Foldfern: your originals, your downloads folder, cloud backups, or memory the operating system writes to disk.
 
 ## The phone version
 

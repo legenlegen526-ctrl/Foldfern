@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>KemptLeaf</title>
+  <title>Foldfern</title>
   <link rel="icon" href="{{ url_for('static', filename='leaf.svg') }}" type="image/svg+xml" sizes="any">
   <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
   <script src="{{ url_for('static', filename='theme.js') }}"></script>
@@ -13,7 +13,7 @@
 </head>
 <body data-heic="{{ 'yes' if heic_available else 'no' }}" data-max-bytes="{{ max_file_bytes }}" data-max-files="{{ max_files }}" data-token="{{ token }}">
   <header class="top">
-    <h1><img src="{{ url_for('static', filename='leaf.svg') }}" alt="" width="46" height="46">KemptLeaf</h1>
+    <h1><img src="{{ url_for('static', filename='leaf.svg') }}" alt="" width="46" height="46">Foldfern</h1>
     <p class="privacy">100% Local — Your files never leave this device.</p>
     <button type="button" class="quiet" id="theme-toggle">Dark mode</button>
   </header>
@@ -109,6 +109,6 @@
       </div>
     </section>
   </main>
-  <noscript>KemptLeaf needs JavaScript turned on in your browser.</noscript>
+  <noscript>Foldfern needs JavaScript turned on in your browser.</noscript>
 </body>
 </html>

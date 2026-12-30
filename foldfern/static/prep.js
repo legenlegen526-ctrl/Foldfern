@@ -93,7 +93,7 @@
     showWaiting(item, "Working on it…");
     try {
       const response = await send("/api/prep", body);
-      const details = JSON.parse(response.headers.get("X-KemptLeaf-Result"));
+      const details = JSON.parse(response.headers.get("X-Foldfern-Result"));
       item.output = await response.blob();
       item.filename = details.filename;
       showResult(item, details);
@@ -140,7 +140,7 @@
     zipButton.disabled = true;
     try {
       const response = await send("/api/zip", body);
-      download(await response.blob(), "kemptleaf_ready.zip");
+      download(await response.blob(), "foldfern_ready.zip");
     } catch (error) {
       status.textContent = error.message;
     } finally {

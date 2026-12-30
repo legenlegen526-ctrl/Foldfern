@@ -1,4 +1,4 @@
-"""Start KemptLeaf and open it in your browser."""
+"""Start Foldfern and open it in your browser."""
 
 import argparse
 import logging
@@ -19,7 +19,7 @@ def port_in_use(port):
 
 
 def main():
-    parser = argparse.ArgumentParser(description="KemptLeaf, a private photo and scan helper")
+    parser = argparse.ArgumentParser(description="Foldfern, a private photo and scan helper")
     parser.add_argument("--port", type=int, default=DEFAULT_PORT)
     parser.add_argument("--no-browser", action="store_true", help="don't open a browser window")
     args = parser.parse_args()
@@ -30,10 +30,10 @@ def main():
     try:
         from werkzeug.serving import WSGIRequestHandler, make_server
 
-        from kemptleaf import create_app
+        from foldfern import create_app
     except ModuleNotFoundError as error:
         sys.exit(
-            f"KemptLeaf is missing a package ({error.name}).\n"
+            f"Foldfern is missing a package ({error.name}).\n"
             "Run this first:  python -m pip install -r requirements.txt"
         )
 
@@ -48,14 +48,14 @@ def main():
             pass
 
         def version_string(self):
-            return "KemptLeaf"
+            return "Foldfern"
 
     logging.getLogger("werkzeug").setLevel(logging.CRITICAL)
     server = make_server(
         HOST, port, create_app(port), threaded=True, request_handler=PrivateHandler
     )
     url = f"http://{HOST}:{port}"
-    print(f"KemptLeaf is running at {url}\nPress Ctrl+C to stop.", flush=True)
+    print(f"Foldfern is running at {url}\nPress Ctrl+C to stop.", flush=True)
 
     if not args.no_browser:
         threading.Timer(0.5, webbrowser.open, args=(url,)).start()
@@ -65,7 +65,7 @@ def main():
         pass
     finally:
         server.server_close()
-        print("KemptLeaf stopped.")
+        print("Foldfern stopped.")
 
 
 if __name__ == "__main__":

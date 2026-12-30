@@ -1,4 +1,4 @@
-# Optional: lets KemptLeaf open iPhone HEIC/HEIF photos.
+# Optional: lets Foldfern open iPhone HEIC/HEIF photos.
 # pillow-heif's own code is BSD-3-Clause, but its prebuilt downloads include
 # GPL/LGPL libraries (x265, libheif, libde265). That is why it is kept separate.
 -r requirements.txt

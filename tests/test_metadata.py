@@ -9,7 +9,7 @@ from PIL import ExifTags, Image, ImageCms, PngImagePlugin
 from pypdf import PdfReader
 
 from conftest import decode, encode, make_exif
-from kemptleaf import prep, scan
+from foldfern import prep, scan
 
 SECRET = b"SECRET-7f3a"
 XMP = b'<x:xmpmeta xmlns:x="adobe:ns:meta/"><exif:GPSLatitude>SECRET-7f3a</exif:GPSLatitude></x:xmpmeta>'

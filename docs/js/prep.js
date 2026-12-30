@@ -101,7 +101,7 @@ export function setUpPrep() {
     $("quality-field").querySelector("output").textContent = form.elements.quality.value;
   });
 
-  $("prep-all").addEventListener("click", () => save(finished().map((item) => item.result), "kemptleaf_ready.zip"));
+  $("prep-all").addEventListener("click", () => save(finished().map((item) => item.result), "foldfern_ready.zip"));
 
   $("prep-clear").addEventListener("click", () => {
     items = [];

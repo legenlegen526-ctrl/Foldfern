@@ -1,4 +1,4 @@
-// Page cleanup on raw pixels. Mirrors kemptleaf/scan.py in the computer version.
+// Page cleanup on raw pixels. Mirrors foldfern/scan.py in the computer version.
 
 const clamp = (value) => Math.min(Math.max(Math.round(value), 0), 255);
 const table = (rule) => Uint8Array.from({ length: 256 }, (_, value) => clamp(rule(value)));

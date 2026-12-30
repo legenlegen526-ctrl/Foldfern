@@ -61,7 +61,7 @@ def prep_photo():
         "goalMet": result.goal_met,
     }
     response = Response(result.data, mimetype=result.mimetype)
-    response.headers["X-KemptLeaf-Result"] = json.dumps(details)  # ASCII-escaped
+    response.headers["X-Foldfern-Result"] = json.dumps(details)  # ASCII-escaped
     return response
 
 

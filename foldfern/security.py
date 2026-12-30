@@ -2,7 +2,7 @@
 
 A web page you visit can try to send requests to programs on your computer.
 Every request must therefore be addressed to this exact server, and every
-upload must also carry a secret that only KemptLeaf's own page knows.
+upload must also carry a secret that only Foldfern's own page knows.
 """
 
 import hmac
@@ -10,7 +10,7 @@ import secrets
 
 from flask import jsonify, request
 
-TOKEN_HEADER = "X-KemptLeaf-Token"
+TOKEN_HEADER = "X-Foldfern-Token"
 
 HEADERS = {
     "Content-Security-Policy": (
@@ -38,7 +38,7 @@ def protect(app, port):
         # Read directly: this must be the header exactly as the browser sent it.
         host = request.headers.get("Host", "")
         if host not in hosts:
-            return _refuse("KemptLeaf only answers at its own address.")
+            return _refuse("Foldfern only answers at its own address.")
         if request.method in ("GET", "HEAD", "OPTIONS"):
             return None
 
@@ -46,13 +46,13 @@ def protect(app, port):
         origin = request.headers.get("Origin")
         referer = request.headers.get("Referer")
         if origin is not None and origin != own_origin:
-            return _refuse("KemptLeaf only accepts photos from its own page.")
+            return _refuse("Foldfern only accepts photos from its own page.")
         if referer is not None and not referer.startswith(f"{own_origin}/"):
-            return _refuse("KemptLeaf only accepts photos from its own page.")
+            return _refuse("Foldfern only accepts photos from its own page.")
 
         token = request.headers.get(TOKEN_HEADER, "")
         if not hmac.compare_digest(token.encode(), app.config["TOKEN"].encode()):
-            return _refuse("KemptLeaf was restarted. Refresh this page and add your photos again.")
+            return _refuse("Foldfern was restarted. Refresh this page and add your photos again.")
         return None
 
     @app.after_request

@@ -1,7 +1,7 @@
 // Keeps a copy of the app on the phone so it works without internet.
 // It only ever handles the app's own files listed here, never photos.
 
-const CACHE = "kemptleaf";
+const CACHE = "foldfern";
 const FILES = [
   "index.html", "style.css", "manifest.webmanifest",
   "js/app.js", "js/cleanup.js", "js/files.js", "js/pdf.js", "js/photos.js",

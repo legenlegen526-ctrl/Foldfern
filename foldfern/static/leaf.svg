@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <!-- Original KemptLeaf artwork, MIT licensed with the rest of the project. -->
+  <!-- Original Foldfern artwork, MIT licensed with the rest of the project. -->
   <defs>
     <linearGradient id="light" x1=".1" y1="0" x2=".7" y2="1"><stop stop-color="#93c24a"/><stop offset=".5" stop-color="#5a9c37"/><stop offset="1" stop-color="#3a7a2e"/></linearGradient>
     <linearGradient id="dark" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#68a53e"/><stop offset=".5" stop-color="#3b7d32"/><stop offset="1" stop-color="#215a29"/></linearGradient>

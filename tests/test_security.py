@@ -9,7 +9,7 @@ import zlib
 
 import pytest
 
-from kemptleaf import create_app, prep
+from foldfern import create_app, prep
 
 ORIGIN = "http://127.0.0.1:5127"
 POST_PATHS = ["/api/prep", "/api/zip", "/api/scan/page", "/api/scan/preview", "/api/scan/export"]
@@ -36,9 +36,9 @@ def test_both_local_names_work(client):
     {"Origin": f"{ORIGIN}.evil.example"},
     {"Referer": "https://evil.example/"},
     {"Referer": f"{ORIGIN}.evil.example/"},
-    {"X-KemptLeaf-Token": ""},
-    {"X-KemptLeaf-Token": "wrong"},
-    {"X-KemptLeaf-Token": "é"},
+    {"X-Foldfern-Token": ""},
+    {"X-Foldfern-Token": "wrong"},
+    {"X-Foldfern-Token": "é"},
 ])
 def test_forged_posts_are_rejected(client, path, headers):
     response = client.post(path, headers=headers)

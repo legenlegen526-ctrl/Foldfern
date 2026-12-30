@@ -1,6 +1,6 @@
 # Third-party notices
 
-KemptLeaf's own code and artwork are [MIT licensed](LICENSE). It uses the packages below, which are **not** included in this repository. `pip` downloads them from their own publishers, and each one installs its full license text in its `.dist-info` folder.
+Foldfern's own code and artwork are [MIT licensed](LICENSE). It uses the packages below, which are **not** included in this repository. `pip` downloads them from their own publishers, and each one installs its full license text in its `.dist-info` folder.
 
 Checked on 2026-12-30 against the installed Windows packages for Python 3.15.
 
@@ -25,7 +25,7 @@ All permissive.
 | Library | Version | License |
 |---|---|---|
 | Brotli | 1.2.0 | MIT |
-| FreeType | 2.14.3 | FreeType License (BSD-style) or GPLv2, at the user's choice. KemptLeaf relies on the FreeType License. |
+| FreeType | 2.14.3 | FreeType License (BSD-style) or GPLv2, at the user's choice. Foldfern relies on the FreeType License. |
 | HarfBuzz | 14.5.0 | MIT (Old MIT) |
 | Little CMS | 2.19.1 | MIT |
 | libavif | 1.4.2 | BSD-2-Clause, with bundled parts under other permissive licenses |
@@ -51,7 +51,7 @@ Downloads for macOS and Linux can contain a slightly different set. See the `LIC
 | [libde265](https://github.com/strukturag/libde265) | 1.1.3 | **LGPLv3** |
 | MinGW-w64 runtime (Windows only) | | GPLv3 with the GCC Runtime Library Exception; MIT and BSD |
 
-KemptLeaf works without this add-on, and this repository contains none of its files. If you distribute KemptLeaf together with it, for example as an installer, the GPL and LGPL terms apply to what you distribute.
+Foldfern works without this add-on, and this repository contains none of its files. If you distribute Foldfern together with it, for example as an installer, the GPL and LGPL terms apply to what you distribute.
 
 ## Tests only (`requirements-dev.txt`)
 
@@ -66,4 +66,4 @@ KemptLeaf works without this add-on, and this repository contains none of its fi
 
 ## Fonts, icons and other assets
 
-None from third parties. KemptLeaf uses fonts already on your computer, and its leaf icon was drawn for this project.
+None from third parties. Foldfern uses fonts already on your computer, and its leaf icon was drawn for this project.

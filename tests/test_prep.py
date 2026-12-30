@@ -4,7 +4,7 @@ import pytest
 from PIL import Image
 
 from conftest import decode, encode, make_exif
-from kemptleaf import images, prep
+from foldfern import images, prep
 
 
 def noise(width, height):

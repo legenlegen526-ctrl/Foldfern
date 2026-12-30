@@ -1,4 +1,4 @@
-"""KemptLeaf: a small, offline photo and scan helper."""
+"""Foldfern: a small, offline photo and scan helper."""
 
 import io
 

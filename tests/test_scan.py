@@ -4,8 +4,8 @@ import pytest
 from PIL import Image
 from pypdf import PdfReader
 
-from kemptleaf import scan
-from kemptleaf.scan import ScanSettings
+from foldfern import scan
+from foldfern.scan import ScanSettings
 
 INK = [(100, 500), (700, 500)]
 PAPER = [(50, 500), (250, 500), (400, 500), (550, 500), (750, 500)]

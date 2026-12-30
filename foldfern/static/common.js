@@ -26,12 +26,12 @@ async function send(path, form, signal) {
     response = await fetch(path, {
       method: "POST",
       body: form,
-      headers: { "X-KemptLeaf-Token": TOKEN },
+      headers: { "X-Foldfern-Token": TOKEN },
       signal,
     });
   } catch (error) {
     if (error.name === "AbortError") throw error;
-    throw new Error("Can't reach KemptLeaf. Check that it's still running, then try again.");
+    throw new Error("Can't reach Foldfern. Check that it's still running, then try again.");
   }
   if (!response.ok) {
     const body = await response.json().catch(() => ({}));

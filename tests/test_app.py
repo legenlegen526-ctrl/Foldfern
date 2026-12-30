@@ -10,7 +10,7 @@ import zipfile
 from pathlib import Path
 
 from conftest import decode
-from kemptleaf import InMemoryRequest
+from foldfern import InMemoryRequest
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -31,7 +31,7 @@ def test_page_and_its_files_load_without_outside_links(client):
 
 def test_prep_endpoint(client, phone_photo):
     response = client.post("/api/prep", data={"file": upload(phone_photo, "../été.jpg"), "format": "webp"})
-    details = json.loads(response.headers["X-KemptLeaf-Result"])
+    details = json.loads(response.headers["X-Foldfern-Result"])
     assert response.status_code == 200
     assert details["filename"] == "été_ready.webp"
     assert details["stripped"] and details["hadGps"]

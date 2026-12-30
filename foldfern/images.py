@@ -46,7 +46,7 @@ def open_image(data):
         raise ImageProblem(f"This file is too big. The limit is {limit} MB per photo.")
     if looks_like_heic(data) and not HEIC_AVAILABLE:
         raise ImageProblem(
-            "HEIC photos need a small add-on. Close KemptLeaf, run "
+            "HEIC photos need a small add-on. Close Foldfern, run "
             '"python -m pip install -r requirements-heic.txt", then start it again.'
         )
 
