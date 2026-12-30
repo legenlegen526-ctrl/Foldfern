@@ -1,0 +1,36 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+
+# Secrets, logs, temporary and system files
+.env
+.env.*
+*.log
+*.tmp
+tmp/
+temp/
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/
+.claude/
+
+# Personal photos and exports, so they can't be committed by accident
+samples/
+*.jpg
+*.jpeg
+*.png
+*.webp
+*.heic
+*.heif
+*.gif
+*.bmp
+*.tif
+*.tiff
+*.avif
+*.pdf
+*.zip

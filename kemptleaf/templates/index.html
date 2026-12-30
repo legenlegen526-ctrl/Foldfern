@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>KemptLeaf</title>
+  <link rel="icon" href="{{ url_for('static', filename='leaf.svg') }}" type="image/svg+xml" sizes="any">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <script src="{{ url_for('static', filename='theme.js') }}"></script>
+  <script src="{{ url_for('static', filename='common.js') }}" defer></script>
+  <script src="{{ url_for('static', filename='prep.js') }}" defer></script>
+  <script src="{{ url_for('static', filename='scan.js') }}" defer></script>
+</head>
+<body data-heic="{{ 'yes' if heic_available else 'no' }}" data-max-bytes="{{ max_file_bytes }}" data-max-files="{{ max_files }}" data-token="{{ token }}">
+  <header class="top">
+    <h1><img src="{{ url_for('static', filename='leaf.svg') }}" alt="" width="46" height="46">KemptLeaf</h1>
+    <p class="privacy">100% Local — Your files never leave this device.</p>
+    <button type="button" class="quiet" id="theme-toggle">Dark mode</button>
+  </header>
+
+  <main>
+    <div class="tabs" role="tablist" aria-label="Tools">
+      <button type="button" role="tab" id="tab-prep" aria-controls="panel-prep" aria-selected="true">Ready to Upload</button>
+      <button type="button" role="tab" id="tab-scan" aria-controls="panel-scan" aria-selected="false" tabindex="-1">Scan to Clean PDF</button>
+    </div>
+
+    <section class="panel" role="tabpanel" id="panel-prep" aria-labelledby="tab-prep">
+      <label class="dropzone" id="prep-drop">
+        <input type="file" id="prep-input" multiple>
+        <strong>Drop photos here, or choose files</strong>
+        <span>JPG, PNG, WebP{{ ' or HEIC' if heic_available }}. Your originals stay untouched.</span>
+      </label>
+
+      <form id="prep-form" class="controls">
+        <fieldset class="goals">
+          <legend>Where is it going?</legend>
+          <label><input type="radio" name="goal" value="email" checked><span><b>Email / Chat Ready</b>Under 20 MB per photo</span></label>
+          <label><input type="radio" name="goal" value="portal"><span><b>Strict Form / Portal</b>Under 2 MB per photo</span></label>
+          <label><input type="radio" name="goal" value="web"><span><b>Small Web Copy</b>Up to 1280 px, under 300 KB</span></label>
+          <label><input type="radio" name="goal" value="custom"><span><b>Custom</b>Choose quality and size</span></label>
+        </fieldset>
+
+        <div id="custom-options" class="custom" hidden>
+          <label id="quality-field">Quality <output id="quality-value">80</output>
+            <input type="range" name="quality" min="10" max="95" value="80">
+          </label>
+          <label>Max width (px)<input type="number" name="max_width" min="1" max="16383" placeholder="No limit"></label>
+          <label>Max height (px)<input type="number" name="max_height" min="1" max="16383" placeholder="No limit"></label>
+        </div>
+
+        <div class="row">
+          <label class="inline">Save as
+            <select name="format">
+              <option value="jpg">JPG</option>
+              <option value="png">PNG</option>
+              <option value="webp">WebP</option>
+            </select>
+          </label>
+          <label class="inline check"><input type="checkbox" name="strip" checked>
+            Strip hidden metadata (EXIF, GPS location, camera info)</label>
+        </div>
+
+        <div class="row">
+          <button type="submit" class="primary" id="prep-go" disabled>Clean up photos</button>
+          <button type="button" id="prep-zip" hidden>Download all as .zip</button>
+          <button type="button" class="quiet" id="prep-clear" hidden>Clear list</button>
+        </div>
+      </form>
+
+      <p class="status" id="prep-status" role="status"></p>
+      <ul class="results" id="prep-results"></ul>
+    </section>
+
+    <section class="panel" role="tabpanel" id="panel-scan" aria-labelledby="tab-scan" hidden>
+      <label class="dropzone" id="scan-drop">
+        <input type="file" id="scan-input" multiple>
+        <strong>Drop photos of your pages here, or choose files</strong>
+        <span>JPG, PNG, WebP{{ ' or HEIC' if heic_available }}. Each photo becomes one page.</span>
+      </label>
+      <p class="status" id="scan-status" role="status"></p>
+
+      <div id="scan-work" class="scan" hidden>
+        <div>
+          <h2>Pages</h2>
+          <ol class="pages" id="scan-pages"></ol>
+        </div>
+
+        <figure class="preview">
+          <img id="scan-preview" alt="Preview of the selected page">
+          <figcaption id="scan-caption"></figcaption>
+        </figure>
+
+        <form id="scan-form" class="controls">
+          <fieldset class="goals stacked">
+            <legend>Cleanup for this page</legend>
+            <label><input type="radio" name="mode" value="original"><span><b>Original (cleaned &amp; rotated)</b>Keeps the colors</span></label>
+            <label><input type="radio" name="mode" value="gray" checked><span><b>Crisp Grayscale</b>Lifts shadows, sharpens contrast</span></label>
+            <label><input type="radio" name="mode" value="bw"><span><b>Ink-Saving Black &amp; White</b>Best for printing</span></label>
+          </fieldset>
+          <label>Brightness <output>0</output><input type="range" name="brightness" min="-100" max="100" value="0"></label>
+          <label>Contrast <output>0</output><input type="range" name="contrast" min="-100" max="100" value="0"></label>
+          <label id="threshold-field" hidden>Ink darkness <output>0</output><input type="range" name="threshold" min="-100" max="100" value="0"></label>
+          <div class="row">
+            <button type="button" id="scan-reset">Reset sliders</button>
+            <button type="button" id="scan-all">Use on all pages</button>
+          </div>
+          <button type="button" class="primary" id="scan-export">Save as PDF</button>
+        </form>
+      </div>
+    </section>
+  </main>
+  <noscript>KemptLeaf needs JavaScript turned on in your browser.</noscript>
+</body>
+</html>
